@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Daily Desk — News That Matters. Stories That Connect.">
+<title>The Daily Desk | Digital Newsroom</title>
+<style>
+:root{--navy:#172b46;--blue:#263f5e;--ink:#202b3a;--muted:#687587;--bg:#f2f4f7;--line:#e1e6ec;--accent:#bd9472}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;object-fit:cover}.container{width:min(1160px,92%);margin:auto}
+.top{background:#102138;color:#dce4ed;padding:7px 0;font-size:.78rem}.top .container{display:flex;justify-content:space-between}
+.masthead{text-align:center;background:#fff;padding:25px 0 20px}.logo{font:900 clamp(2rem,5vw,3.3rem) Georgia,serif;letter-spacing:.04em;color:var(--navy)}.logo span,.footer-logo span{color:var(--accent)}
+.tagline{color:var(--muted);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;margin-top:5px}
+.navbar{background:var(--blue)}nav{display:flex;justify-content:center;flex-wrap:wrap}nav a{color:white;padding:12px 17px;font-size:.87rem;font-weight:bold}nav a:hover{background:#102138}
+.notice{background:white;border-bottom:1px solid var(--line);padding:10px 0;font-size:.84rem;color:var(--muted)}.notice strong{background:#b73a3a;color:white;padding:4px 9px;margin-right:10px;font-size:.72rem}
+main{padding:34px 0 60px}.section-title{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:22px}
+.section-title h2{font:700 clamp(1.5rem,3vw,2rem) Georgia,serif;color:var(--navy)}.section-title small{color:var(--muted)}
+.lead{display:grid;grid-template-columns:1.8fr .85fr;gap:23px;margin-bottom:42px}.featured,.trending,.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 9px 28px #172b4612}
+.featured img{height:330px}.feature-copy{padding:22px 24px}.category{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#9a6d4c;font-weight:800}
+.featured h1{font:700 clamp(1.65rem,3.4vw,2.4rem)/1.18 Georgia,serif;color:var(--navy);margin:8px 0 11px}
+.summary,.card p{color:var(--muted)}.meta{font-size:.74rem;color:#8792a0;margin-top:12px}.read{display:inline-block;color:var(--blue);font-weight:bold;font-size:.84rem;margin-top:13px;border-bottom:1px solid var(--accent)}
+.trending{padding:21px}.trending h2{font:700 1.4rem Georgia,serif;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:12px}
+.trend{padding:15px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend span{font-size:.68rem;color:#9a6d4c;text-transform:uppercase;font-weight:bold;letter-spacing:.1em}
+.trend h3{font:700 1rem/1.35 Georgia,serif;margin-top:5px}.trend p{font-size:.8rem;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}.card{transition:.22s}.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #172b4620}
+.card img{height:185px}.card-copy{padding:18px}.card h3{font:700 1.25rem/1.25 Georgia,serif;color:var(--navy);margin:7px 0 9px}.card p{font-size:.88rem}
+.about{margin-top:40px;background:#e7ebf0;border-left:4px solid var(--accent);border-radius:7px;padding:20px 23px}.about h2{font:700 1.35rem Georgia,serif;color:var(--navy);margin-bottom:6px}.about p{font-size:.9rem;color:#5f6b7a}
+footer{background:#102138;color:#dbe3ec;padding:32px 0 20px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-logo{font:700 1.5rem Georgia,serif;color:white}.foot p{color:#b8c3d0;font-size:.84rem;margin-top:5px}.links{display:flex;gap:18px;flex-wrap:wrap;font-size:.84rem}.links a:hover{color:#e7c4a8}.copyright{text-align:center;border-top:1px solid #ffffff25;margin-top:23px;padding-top:15px;color:#9eacbc;font-size:.76rem}
+@media(max-width:850px){.lead{grid-template-columns:1fr}.trending{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}.trending h2{grid-column:1/-1}.trend{border:0}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top .container{justify-content:center}.top .edition{display:none}.tagline{font-size:.68rem;letter-spacing:.07em}nav a{padding:10px 9px;font-size:.77rem}.featured img{height:220px}.trending{display:block}.trend{border-bottom:1px solid var(--line)}.grid{grid-template-columns:1fr}.card img{height:210px}.section-title small{display:none}}
+
+.article-page{display:none;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 9px 28px #172b4612;margin:28px 0 40px}
+.article-page:target{display:block}.article-page .article-hero{height:clamp(230px,42vw,440px);object-fit:cover}
+.article-inner{max-width:850px;margin:auto;padding:28px clamp(18px,4vw,46px) 42px}
+.article-category{color:#9a6d4c;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.article-inner h2{font:700 clamp(1.8rem,4vw,2.8rem)/1.16 Georgia,serif;color:var(--navy);margin:10px 0}
+.article-deck{font-size:1.05rem;color:var(--muted);margin:12px 0}
+.article-meta{font-size:.78rem;color:#8792a0;border-bottom:1px solid var(--line);padding-bottom:17px;margin:15px 0 22px}
+.article-body{font:1rem/1.85 Georgia,serif;color:#354254}.article-body p{margin:0 0 17px}
+.byline{background:#f2f4f7;border-left:4px solid var(--accent);padding:14px 17px;margin:24px 0;color:#586576;font-size:.87rem}
+.article-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.article-button{display:inline-block;border:0;border-radius:7px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:700;cursor:pointer;font-size:.86rem}
+.article-button.secondary{background:#e9edf2;color:var(--navy)}.article-button:hover{filter:brightness(1.12)}
+.related{border-top:1px solid var(--line);padding-top:20px;margin-top:25px}.related h3{font:700 1.2rem Georgia,serif;color:var(--navy);margin-bottom:10px}
+.related a{display:inline-block;color:var(--blue);margin:0 14px 8px 0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;font-size:.88rem}
+body:has(.article-page:target) #latest-stories,body:has(.article-page:target) .section-title,body:has(.article-page:target) .lead,body:has(.article-page:target) .about{display:none}
+.back-top{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:25px;z-index:10;font-size:.82rem;font-weight:bold}
+@media(max-width:650px){.article-inner{padding:22px 18px 30px}.article-page .article-hero{height:220px}}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="container"><span>Independent student newsroom · Digital edition</span><span class="edition">THE DAILY DESK</span></div></div>
+<header>
+<div class="masthead"><a class="logo" href="#home">THE DAILY <span>DESK</span></a><p class="tagline">News That Matters. Stories That Connect.</p></div>
+<div class="navbar"><nav class="container" aria-label="Main navigation">
+<a href="#home">Home</a><a href="#national">National</a><a href="#world">World</a><a href="#entertainment">Entertainment</a><a href="#sports">Sports</a><a href="#technology">Technology</a><a href="#education">Education</a>
+</nav></div>
+</header>
+<div class="notice"><div class="container"><strong>NEWSROOM NOTE</strong> Welcome to The Daily Desk — a student-created digital newsroom showcase.</div></div>
+<main class="container" id="home">
+<div class="section-title"><h2>Today's Top Stories</h2><small>Six stories · Quick reads</small></div>
+<div class="lead">
+<article class="featured">
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85" alt="Newspapers laid out on a desk">
+<div class="feature-copy"><span class="category">Editor's Pick · National</span>
+<h1>India's Changing Cities: Building a More Connected Future</h1>
+<p class="summary">From public transport upgrades to digital services, India's cities are adapting to the needs of a growing urban population. The big question is how development can remain inclusive, accessible and sustainable.</p>
+<p class="meta">13 November 2026 · 3 min read · Feature desk</p><a class="read" href="#national">Read Full Story →</a></div>
+</article>
+<aside class="trending"><h2>Trending Now</h2>
+<div class="trend"><span>Technology</span><h3>AI tools are changing the way students learn and create</h3><p>A quick look at opportunities and responsible use.</p></div>
+<div class="trend"><span>Education</span><h3>Campus communities put creativity and collaboration in focus</h3><p>Student-led ideas are finding new platforms.</p></div>
+<div class="trend"><span>Environment</span><h3>Why everyday sustainability choices matter</h3><p>Small actions can contribute to wider change.</p></div>
+</aside></div>
+<div class="section-title"><h2>Latest Updates</h2><small>Explore stories by category</small></div>
+<div class="grid" id="latest-stories">
+<article class="card" id="national"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85" alt="India Gate in New Delhi"><div class="card-copy"><span class="category">National</span><h3>India's Urban Future Takes Centre Stage</h3><p>Urban planning continues to focus on better mobility, public spaces and essential services. People-friendly development will be key to making cities more liveable.</p><p class="meta">13 Nov 2026 · 10:15 AM</p><a class="read" href="#article-national">Read Full Story →</a></div></article>
+<article class="card" id="world"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=85" alt="International assembly hall"><div class="card-copy"><span class="category">World</span><h3>Global Cooperation Remains Vital on Shared Challenges</h3><p>Countries continue to work through international forums on climate, public health and economic stability. Dialogue remains central to long-term solutions.</p><p class="meta">13 Nov 2026 · 9:40 AM</p><a class="read" href="#article-world">Read Full Story →</a></div></article>
+<article class="card" id="technology"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Artificial intelligence technology visual"><div class="card-copy"><span class="category">Technology</span><h3>Artificial Intelligence Opens New Creative Possibilities</h3><p>AI-powered tools help people brainstorm, organise information and experiment with ideas. Digital literacy and fact-checking remain important.</p><p class="meta">13 Nov 2026 · 9:10 AM</p><a class="read" href="#article-technology">Read Full Story →</a></div></article>
+<article class="card" id="entertainment"><img src="https://images.unsplash.com/photo-1489599849927-2ee91d5f7c44?auto=format&fit=crop&w=900&q=85" alt="Cinema auditorium"><div class="card-copy"><span class="category">Entertainment</span><h3>Streaming and Cinema Continue to Shape Viewing Habits</h3><p>Audiences are discovering films and series across theatres and streaming platforms. The changing landscape gives creators more ways to reach viewers.</p><p class="meta">13 Nov 2026 · 8:35 AM</p><a class="read" href="#article-entertainment">Read Full Story →</a></div></article>
+<article class="card" id="sports"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=900&q=85" alt="Sports field during a match"><div class="card-copy"><span class="category">Sports</span><h3>Young Athletes Bring Fresh Energy to Indian Sport</h3><p>Grassroots programmes and local competitions are creating opportunities for emerging talent. Coaching and access to facilities can help athletes progress.</p><p class="meta">13 Nov 2026 · 8:00 AM</p><a class="read" href="#article-sports">Read Full Story →</a></div></article>
+<article class="card" id="education"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85" alt="University students walking across campus"><div class="card-copy"><span class="category">Education</span><h3>Learning Beyond Classrooms Gains Importance</h3><p>Projects, internships and student clubs help learners apply classroom concepts while building communication, teamwork and problem-solving skills.</p><p class="meta">13 Nov 2026 · 7:30 AM</p><a class="read" href="#article-education">Read Full Story →</a></div></article>
+</div>
+
+<section class="article-page" id="article-national">
+<img class="article-hero" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=85" alt="National News story image">
+<div class="article-inner">
+<span class="article-category">National News</span>
+<h2>India's Urban Future Takes Centre Stage</h2>
+<p class="article-deck">India's cities are growing and changing. The choices made today will influence how people travel, work and access essential services in the years ahead.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>India's cities bring together students, workers, businesses and communities. As urban populations grow, demands on transport, housing, public spaces and essential services also increase. Planning for this growth is an important part of improving everyday life.</p><p>Good urban planning is not only about building roads or tall structures. It also means making neighbourhoods easier to move around, improving access to public transport, maintaining parks and ensuring that essential services are within reach. Safe footpaths and reliable public transport can make cities more accessible.</p><p>Technology can support better public services and provide residents with useful information. However, digital solutions should remain accessible to people with different levels of connectivity and digital skills.</p><p>Cities must also consider air quality, waste management, water use and green spaces. A sustainable approach balances development with the needs of local communities and the environment.</p><p>The future of India's urban centres will depend on inclusive planning. A successful city is not simply one that grows quickly; it is one where people can live, work and travel with dignity.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('India\'s Urban Future Takes Centre Stage')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-world">Global Cooperation Remains Vital on Shared Challenges</a><a href="#article-technology">Artificial Intelligence Opens New Creative Possibilities</a></div>
+</div></section>
+
+<section class="article-page" id="article-world">
+<img class="article-hero" src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=85" alt="World News story image">
+<div class="article-inner">
+<span class="article-category">World News</span>
+<h2>Global Cooperation Remains Vital on Shared Challenges</h2>
+<p class="article-deck">Issues that cross borders require communication, coordination and long-term partnerships between countries.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>Many challenges facing the world do not stop at national borders. Climate change, public health, migration, food security and economic uncertainty can affect several regions at once. Cooperation between governments and international organisations is therefore an important part of finding lasting responses.</p><p>International forums provide spaces where countries can share information, discuss priorities and negotiate common approaches. These conversations can be complex because nations have different resources, responsibilities and interests, but regular dialogue can help build trust.</p><p>Cooperation also involves researchers, humanitarian organisations, local communities and businesses. Their experience can help decision-makers understand how global issues affect people on the ground.</p><p>Agreements are only a starting point. Progress depends on clear plans, adequate resources, transparent reporting and continued review. Communities need to see how decisions translate into stronger public services and better opportunities.</p><p>In an interconnected world, collaboration is not a substitute for national action. It is a way to make individual efforts more effective when countries face shared problems.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('Global Cooperation Remains Vital on Shared Challenges')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-technology">Artificial Intelligence Opens New Creative Possibilities</a><a href="#article-entertainment">Streaming and Cinema Continue to Shape Viewing Habits</a></div>
+</div></section>
+
+<section class="article-page" id="article-technology">
+<img class="article-hero" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=85" alt="Technology story image">
+<div class="article-inner">
+<span class="article-category">Technology</span>
+<h2>Artificial Intelligence Opens New Creative Possibilities</h2>
+<p class="article-deck">AI tools are becoming part of everyday creative and learning workflows, bringing opportunities as well as responsibilities.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>Artificial intelligence is increasingly visible in tools people use to write, design, research and organise information. For students and creators, these systems can help generate ideas, explain unfamiliar concepts and speed up routine tasks.</p><p>Creative work often begins with a blank page. AI-assisted tools can suggest outlines, headlines, visual directions or questions to investigate. This can help users explore alternatives and move into drafting with greater confidence.</p><p>A generated suggestion is not automatically accurate or original. Users should check facts, verify sources, respect copyright and make sure the final work reflects their own judgement and purpose.</p><p>Understanding the limits of AI is an important part of digital literacy. Systems can make mistakes, reflect bias or present uncertain information in a convincing tone. Sensitive information should also be handled carefully.</p><p>The strongest approach is to treat AI as an assistant rather than a replacement for human thinking. Curiosity, critical evaluation and creativity remain essential.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('Artificial Intelligence Opens New Creative Possibilities')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-entertainment">Streaming and Cinema Continue to Shape Viewing Habits</a><a href="#article-sports">Young Athletes Bring Fresh Energy to Indian Sport</a></div>
+</div></section>
+
+<section class="article-page" id="article-entertainment">
+<img class="article-hero" src="https://images.unsplash.com/photo-1489599849927-2ee91d5f7c44?auto=format&fit=crop&w=1400&q=85" alt="Entertainment story image">
+<div class="article-inner">
+<span class="article-category">Entertainment</span>
+<h2>Streaming and Cinema Continue to Shape Viewing Habits</h2>
+<p class="article-deck">Audiences now discover stories across cinema halls, streaming platforms and social media, creating a changing entertainment landscape.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>The way people watch films and series has changed with the growth of digital platforms. Cinema remains a shared experience for many viewers, while streaming services offer the flexibility to watch content at home and explore stories from different regions.</p><p>Online platforms have widened the routes through which audiences discover entertainment. Recommendations, trailers, reviews and short-form clips can introduce viewers to a title before they decide to watch it.</p><p>For creators, these platforms offer new opportunities to reach niche and international audiences. At the same time, the large volume of available content makes it challenging for individual projects to stand out.</p><p>Technology may change how content is distributed, but strong storytelling remains central to audience engagement. Memorable characters, thoughtful writing, skilled performances and fresh perspectives can connect with viewers across formats.</p><p>The future of entertainment is likely to include both traditional and digital experiences. Different platforms can serve different moods, communities and ways of watching.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('Streaming and Cinema Continue to Shape Viewing Habits')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-sports">Young Athletes Bring Fresh Energy to Indian Sport</a><a href="#article-education">Learning Beyond Classrooms Gains Importance</a></div>
+</div></section>
+
+<section class="article-page" id="article-sports">
+<img class="article-hero" src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=85" alt="Sports story image">
+<div class="article-inner">
+<span class="article-category">Sports</span>
+<h2>Young Athletes Bring Fresh Energy to Indian Sport</h2>
+<p class="article-deck">Grassroots participation, coaching and access to facilities can help more young people explore sporting opportunities.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>Sport can play an important role in young people's lives. Along with physical activity, it can encourage teamwork, discipline, confidence and the ability to respond to challenges. Local clubs, school competitions and community programmes often provide the first opportunity for young athletes.</p><p>Access to safe playing spaces, trained coaches and suitable equipment can make participation more consistent. Young athletes also benefit from supportive environments where learning and personal progress are valued alongside competition results.</p><p>Families, schools and local organisations can help by encouraging participation across different sports and making opportunities welcoming to beginners. This broad base can help identify talent while ensuring that sport remains accessible.</p><p>Success in sport is often measured through medals and records, but development takes time. Rest, balanced training, good guidance and respect for opponents are all part of a healthy sporting culture.</p><p>Investing in grassroots sport can strengthen communities and create pathways for those who wish to compete at higher levels. It can also help more young people experience the value and enjoyment of being active.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('Young Athletes Bring Fresh Energy to Indian Sport')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-education">Learning Beyond Classrooms Gains Importance</a><a href="#article-national">India's Urban Future Takes Centre Stage</a></div>
+</div></section>
+
+<section class="article-page" id="article-education">
+<img class="article-hero" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=85" alt="Education story image">
+<div class="article-inner">
+<span class="article-category">Education</span>
+<h2>Learning Beyond Classrooms Gains Importance</h2>
+<p class="article-deck">Projects, internships and student communities give learners opportunities to put classroom knowledge into practice.</p>
+<p class="article-meta">13 November 2026 · By The Daily Desk Newsroom</p>
+<div class="article-body"><p>Classroom teaching provides an important foundation, but many skills become clearer when students use them in practical situations. College projects, internships, workshops, student clubs and volunteering can help learners connect academic ideas with everyday challenges.</p><p>A group project can develop communication and teamwork. A campus event can introduce planning, coordination and problem-solving. An internship can help students understand professional expectations and explore the realities of a career area.</p><p>These experiences give students a chance to discover their strengths and identify areas where they want to improve. Reflection is important: learners can consider what worked, what was difficult and what they would do differently next time.</p><p>Not every student has the same time, resources or access to professional networks. Colleges can support participation by sharing opportunities clearly, offering mentoring and recognising a range of practical contributions.</p><p>Learning beyond the classroom does not replace academic study. It complements it by helping students build confidence, apply knowledge and make informed choices about their future.</p></div>
+<div class="byline"><strong>By:</strong> The Daily Desk Newsroom · Student editorial feature</div>
+<div class="article-actions">
+<button class="article-button" onclick="shareArticle('Learning Beyond Classrooms Gains Importance')">Share Article</button>
+<a class="article-button secondary" href="#latest-stories">← Back to News</a>
+</div>
+<div class="related"><h3>Related Stories</h3><a href="#article-national">India's Urban Future Takes Centre Stage</a><a href="#article-world">Global Cooperation Remains Vital on Shared Challenges</a></div>
+</div></section>
+<section class="about" id="about"><h2>About The Daily Desk</h2><p>The Daily Desk is a student digital newsroom concept created for a journalism and mass communication project. The stories on this demonstration page are sample editorial copy, not verified breaking-news reports. Replace them with sourced, fact-checked reports before publishing as real news.</p></section>
+</main>
+<footer><div class="container"><div class="foot"><div><div class="footer-logo">THE DAILY <span>DESK</span></div><p>News That Matters. Stories That Connect.</p></div><div class="links"><a href="#about">About Us</a><a href="mailto:editor@example.com">Contact</a><a href="#about">Privacy Policy</a></div></div><div class="copyright">Copyright © 2026 The Daily Desk. All rights reserved.</div></div></footer>
+
+<script>
+function shareArticle(title){
+  const data={title:title+' | The Daily Desk',text:'Read this story on The Daily Desk.',url:window.location.href};
+  if(navigator.share){navigator.share(data).catch(()=>{});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(data.url).then(()=>alert('Article link copied!')).catch(()=>alert('Copy this page URL to share the article.'));
+  }else{alert('Copy this page URL to share the article: '+data.url);}
+}
+</script>
+<a class="back-top" href="#home">↑ Back to Top</a>
+
+</body></html>
